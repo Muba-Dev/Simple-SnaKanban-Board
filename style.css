@@ -1,0 +1,94 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+  font-family:sans-serif;
+  background:#aab0b9;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+  height:100%;
+}
+
+/* container centers content and limits width */
+.container{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;       /* center in page */
+  text-align:center;
+  padding: 1.2rem;
+}
+
+/* title */
+.container h1{
+  color:#333;
+  margin-bottom:30px;
+  font-size:1.6rem;
+  font-weight:700;
+}
+
+/* board: CENTER items and keep columns together */
+.board{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center; /* center columns */
+  gap:40px;
+  width:100%;
+  margin:0 auto;
+}
+
+/* column */
+.list{
+  background:#e9eaec;
+  padding:18px;
+  border-radius:10px;
+  width:28%;
+  min-height:420px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* column title */
+.list h2{
+  margin-bottom:12px;
+  font-size:1.05rem;
+  color:solid #222;
+}
+
+/* cards */
+.card{
+  background:#fff;
+  padding:10px;
+  margin-bottom:12px;
+  border-radius:8px;
+  box-shadow:0 3px 6px rgba(0,0,0,0.12);
+  cursor:grab;
+  transition:transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:active{ cursor:grabbing; 
+    transform:scale(1.03);
+    box-shadow:0 6px 12px rgba(0,0,0,0.18);
+ }
+.list.over{
+    background-color: #d1d3d8;
+    border: 2px dashed #333;
+}
+
+.card.hide {
+    opacity: 0;
+}
+
+@media (max-width: 768px){
+  .board{
+    flex-direction:column;
+   align-items:center;
+}
+  .list{
+    width:90%;
+    margin-bottom: 25px;
+}
+}
